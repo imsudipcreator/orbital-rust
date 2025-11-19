@@ -1,0 +1,12 @@
+[package]
+name = "orbital"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.52", features = ["cargo", "derive"] }
+colored = "3.0.0"
+indicatif = "0.18.3"
+inquire = "0.9.1"
+spinoff = "0.8.0"
+tracing = "0.1.41"
