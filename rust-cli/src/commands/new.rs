@@ -1,4 +1,5 @@
 use colored::*;
+use inquire::Select;
 use reqwest::Client;
 use serde::Deserialize;
 use spinoff::{Color, Spinner, spinners};
@@ -22,7 +23,33 @@ pub struct ApiResponse {
 
 pub async fn run(query: String) {
     let client = Client::new();
-    let url = format!("http://127.0.0.1:8000/chat?query={}", query);
+
+    let tech_stack: Vec<&str> = vec!["react", "vanilla"];
+
+    let choice = Select::new(
+        "Which tech stack you wanna use for this project:",
+        tech_stack,
+    )
+    .prompt();
+
+    let mut tech = String::new();
+    match choice {
+        Ok(choice) => {
+            println!("Creating project with {} js", choice.green());
+            tech.push_str(choice);
+        }
+        Err(_) => {
+            println!("Something went wrong!");
+            process::exit(1)
+        }
+    }
+
+    let url = format!(
+        "https://orbital-rust.onrender.com/chat?query={}&tech={}",
+        query, tech
+    );
+
+    println!("{url}");
 
     let mut spinner = Spinner::new(
         spinners::Dots,
